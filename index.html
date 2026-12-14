@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>夏志與露露的滑雪之旅 · 2026-12-19 ~ 27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Hero Header -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-top-row">
+          <div class="trip-badge">
+            <span class="pulse-dot"></span>
+            <span>夏志與露露的滑雪之旅· 9天8夜</span>
+          </div>
+          <div class="hero-actions">
+            <button id="themeToggle" class="icon-btn" title="切換深色/淺色模式" aria-label="切換主題">
+              <span class="theme-icon">🌙</span>
+            </button>
+            <button id="exportBtn" class="pill-btn" title="匯出行程與筆記 (JSON)">
+              <span>匯出備份</span>
+            </button>
+          </div>
+        </div>
+
+        <h1 class="hero-title">北京 — 河北崇禮 — 內蒙古</h1>
+        <p class="hero-subtitle">2026年12月19日 (週六) — 12月27日 (週日) · 深圳出發往返</p>
+
+        <!-- Key Stats Strip -->
+        <div class="stats-strip">
+          <div class="stat-card">
+            <span class="stat-label">行程天數</span>
+            <span class="stat-value">9 天 8 晚</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">途經城市</span>
+            <span class="stat-value">4 城聯遊</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">滑雪天數</span>
+            <span class="stat-value">3 日暢滑</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">行程確認進度</span>
+            <span class="stat-value" id="progressStat">0 / 19</span>
+          </div>
+        </div>
+
+        <!-- Interactive Route Map -->
+        <div class="route-card">
+          <div class="route-header">
+            <span class="route-title">路線總覽 (點擊城市節點快速篩選)</span>
+            <button id="resetRegionBtn" class="text-btn hidden">顯示全部地區</button>
+          </div>
+          <div class="route-track" id="routeTrack">
+            <button class="route-node" data-region="深圳">
+              <span class="node-icon">🛫</span>
+              <span class="node-name">深圳</span>
+              <span class="node-sub">寶安 T3</span>
+            </button>
+            <div class="route-connector"><span>✈️ 4h50m</span></div>
+            <button class="route-node" data-region="北京">
+              <span class="node-icon">🏯</span>
+              <span class="node-name">北京</span>
+              <span class="node-sub">12/19–21 · 12/26–27</span>
+            </button>
+            <div class="route-connector"><span>🚄 1h43m</span></div>
+            <button class="route-node" data-region="崇禮">
+              <span class="node-icon">⛷️</span>
+              <span class="node-name">河北崇禮</span>
+              <span class="node-sub">12/21–24 · 銀河滑雪場</span>
+            </button>
+            <div class="route-connector"><span>🚌+🚄 1h33m</span></div>
+            <button class="route-node" data-region="呼和浩特">
+              <span class="node-icon">🐎</span>
+              <span class="node-name">內蒙古</span>
+              <span class="node-sub">12/24–26 · 輝騰錫勒</span>
+            </button>
+            <div class="route-connector"><span>🚄 2h29m</span></div>
+            <button class="route-node" data-region="北京">
+              <span class="node-icon">🏙️</span>
+              <span class="node-name">北京返程</span>
+              <span class="node-sub">12/27 飛回深圳</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Navigation & View Switcher -->
+    <nav class="main-nav">
+      <div class="nav-inner">
+        <div class="view-tabs" role="tablist">
+          <button class="view-tab active" data-view="timeline" role="tab">📅 每日行程</button>
+          <button class="view-tab" data-view="transit" role="tab">🚄 交通住宿總覽</button>
+          <button class="view-tab" data-view="checklist" role="tab">🎒 行前準備清單</button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="搜尋景點、酒店、車站..." autocomplete="off" />
+          <button id="clearSearchBtn" class="clear-btn hidden" aria-label="清除搜尋">✕</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- VIEW 1: TIMELINE -->
+      <section id="view-timeline" class="view-section active">
+        <!-- 9-Day Overview Header -->
+        <div class="overview-banner">
+          <div class="overview-banner-left">
+            <span class="overview-pill">📅 9天總覽</span>
+            <span class="overview-desc">12/19 (週六) — 12/27 (週日) · 完整行程一覽</span>
+          </div>
+          <button id="openMapModalBtn" class="map-preview-btn" type="button">
+            <span>🗺️ 查看翠雲山銀河滑雪場雪道地圖</span>
+          </button>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-bar">
+          <div class="category-chips" id="categoryChips"></div>
+          <div class="filter-right">
+            <label class="toggle-label">
+              <input type="checkbox" id="hideDoneToggle" />
+              <span>隱藏已確認項目</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Attached Trail Map Showcase -->
+        <div class="trail-map-card" id="trailMapCard">
+          <div class="trail-map-header">
+            <div>
+              <h3>⛷️ 翠雲山銀河滑雪場 · 冬季歡樂暢玩總覽地圖</h3>
+              <p>12/21 — 12/23 連滑 3 日（點擊地圖可放大檢視雪道參數與星辰谷公寓位置）</p>
+            </div>
+            <button id="zoomMapBtn" class="pill-btn-light" type="button">🔍 放大檢視</button>
+          </div>
+          <div class="trail-map-frame" id="trailMapFrame">
+            <img src="assets/cuiyunshan-map.jpg" alt="翠雲山銀河滑雪場 冬季歡樂暢玩總覽地圖" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Days Container -->
+        <div class="timeline-list" id="timelineList"></div>
+      </section>
+
+      <!-- VIEW 2: TRANSIT & HOTELS -->
+      <section id="view-transit" class="view-section">
+        <div class="two-col-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>✈️ 航班與高鐵接駁</h2>
+              <span class="panel-badge">共 6 段主要交通</span>
+            </div>
+            <div id="transitSummaryList" class="summary-stack"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>🏨 住宿安排總覽</h2>
+              <span class="panel-badge">共 4 間酒店 · 8 晚</span>
+            </div>
+            <div id="hotelSummaryList" class="summary-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PACKING & PREP CHECKLIST -->
+      <section id="view-checklist" class="view-section">
+        <div class="panel checklist-panel">
+          <div class="panel-header">
+            <div>
+              <h2>🎒 冬季極寒 & 滑雪行前清單</h2>
+              <p class="panel-sub">自動儲存於瀏覽器本機，可自由勾選或新增自訂項目</p>
+            </div>
+            <div class="checklist-progress-wrap">
+              <span id="checklistProgressText">0 / 0 已備妥</span>
+              <button id="resetChecklistBtn" class="text-btn">重設預設</button>
+            </div>
+          </div>
+
+          <form id="addChecklistForm" class="add-item-form">
+            <select id="newCheckCat">
+              <option value="證件與預約">證件與預約</option>
+              <option value="滑雪裝備">滑雪裝備</option>
+              <option value="防寒衣物">防寒衣物</option>
+              <option value="隨身與電子">隨身與電子</option>
+            </select>
+            <input type="text" id="newCheckText" placeholder="新增準備項目（例如：租借雪鏡、充電寶）..." required />
+            <button type="submit" class="primary-btn">新增</button>
+          </form>
+
+          <div id="checklistGroups" class="checklist-groups"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Trail Map Lightbox Modal -->
+    <div id="mapModal" class="map-modal hidden" role="dialog" aria-modal="true" aria-label="翠雲山銀河滑雪場總覽地圖">
+      <div class="map-modal-backdrop" id="mapModalBackdrop"></div>
+      <div class="map-modal-content">
+        <div class="map-modal-bar">
+          <span>⛷️ 翠雲山銀河滑雪場 · 冬季歡樂暢玩總覽地圖</span>
+          <button id="closeMapModalBtn" class="icon-btn" type="button" aria-label="關閉地圖">✕</button>
+        </div>
+        <div class="map-modal-body">
+          <img src="assets/cuiyunshan-map.jpg" alt="翠雲山銀河滑雪場 冬季歡樂暢玩總覽地圖" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
